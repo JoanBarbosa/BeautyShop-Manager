@@ -1,28 +1,44 @@
-const express = require("express");
-const cors = require("cors");
-const helmet = require("helmet");
 
-const healthRoutes = require("./routes/health.routes");
-const notFound = require("./middlewares/not-found.middleware");
-const errorHandler = require("./middlewares/error.middleware");
+import express from 'express';
+import cors from 'cors';
+
+import healthRoutes from './routes/health.routes.js';
+import productoRoutes from './routes/producto.routes.js';
+
+import notFound from './middlewares/not-found.middleware.js';
+import errorHandler from './middlewares/error.middleware.js';
+
+import pedidoRoutes from './routes/pedido.routes.js';
+import authRoutes from './routes/auth.routes.js';
 
 const app = express();
 
-app.disable("x-powered-by");
-app.use(helmet());
-app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173"
-}));
-app.use(express.json({ limit: "1mb" }));
-app.use(express.urlencoded({ extended: true }));
+app.disable('x-powered-by');
 
-app.get("/", (_req, res) => {
-  res.json({ success: true, message: "BeautyShop Manager API" });
+app.use(cors());
+app.use(express.json({ limit: '1mb' }));
+
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    message: 'BeautyShop Manager API',
+  });
 });
 
-app.use("/api/health", healthRoutes);
+// Rutas principales
+app.use('/api/health', healthRoutes);
+app.use('/api/productos', productoRoutes);
 
+// Rutas de pedidos
+app.use('/api/pedidos', pedidoRoutes);
+
+// Rutas de autenticación
+app.use('/api/auth', authRoutes);
+
+// Middlewares de manejo de errores al final
 app.use(notFound);
 app.use(errorHandler);
 
-module.exports = app;
+
+
+export default app;

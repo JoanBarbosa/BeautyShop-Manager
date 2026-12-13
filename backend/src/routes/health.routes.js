@@ -1,8 +1,8 @@
-const express = require("express");
-const { getHealth } = require("../controllers/health.controller");
+import { Router } from 'express';
+import { getHealth } from '../controllers/health.controller.js';
 
-const router = express.Router();
+const router = Router();
 
-router.get("/", getHealth);
+router.get('/', getHealth);
 
-module.exports = router;
+export default router;

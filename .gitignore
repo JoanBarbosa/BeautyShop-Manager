@@ -1,36 +1,25 @@
-# Dependencias
+# Dependencies
 node_modules/
 **/node_modules/
 
-# Variables de entorno y credenciales
+# Environment
 .env
 .env.*
 !.env.example
 
-# Archivos de compilación
+# Build outputs
 dist/
 build/
 coverage/
 
-# Registros
+# Logs
 *.log
-logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Archivos temporales
+# IDE / OS
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-.vscode/
-
-# Archivos Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# Copias de seguridad y bases de datos
-*.sql
-*.dump
-*.bak
-
-# Archivos de configuración local
-.idea/

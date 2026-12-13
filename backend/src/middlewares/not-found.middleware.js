@@ -1,8 +1,6 @@
-function notFound(_req, res) {
+export default function notFound(_req, res) {
   return res.status(404).json({
     success: false,
-    message: "Recurso no encontrado"
+    message: 'Recurso no encontrado',
   });
 }
-
-module.exports = notFound;
